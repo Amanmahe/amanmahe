@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aman Maheshwari | Neurotech &amp; Full Stack</title>
+<meta name="description" content="Aman Maheshwari (@amanmahe) — projects, skills and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, personal, a little playful — a builder's poster, not a CV.
+   IDEA: the page behaves like a git history: commits, branches, merges.
+   PICTURE: a live 3D EEG monitor feeding a small neural network that predicts focus / relax / blink, a code editor typing the pipeline, floating snippets; cards tilt in 3D.
+   COLOUR and TYPE: deep sea ground, sky blue support, signal pink accent; Hanken Grotesk light + JetBrains Mono for code bits.
+   LAYOUT: full-bleed bands, hero split into words + graph, cards in a fluid grid, contact as one big closing band. */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0d2d4d;--card:#10355a;--line:#1f4a73;--ink:#f4f8fc;--mute:#9db7d1;--sky:#8fd3ff;--pink:#ff5c8a}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f8fd;--bg2:#e6f0f9;--card:#fff;--line:#c9dbec;--ink:#0a2540;--mute:#4a6683;--sky:#0f6fb8;--pink:#d93366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+h1,h2,h3{margin:0;font-weight:300;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:12px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 40px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-weight:700;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo svg{width:26px;height:26px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+
+
+/* mobile sidebar menu */
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink)}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(3,12,24,.55);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
+.scrim.show{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:50;width:min(82vw,320px);background:var(--bg2);border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.35);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;padding:16px 18px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 16px;border-bottom:1px solid var(--line);font-size:18px}
+.close-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
+.drawer-links{display:flex;flex-direction:column;gap:4px;padding:16px 0}
+.drawer-links a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;border-radius:12px;text-decoration:none;font-size:18px;color:var(--ink)}
+.drawer-links a::after{content:"→";color:var(--pink)}
+.drawer-links a:hover,.drawer-links a:focus-visible{background:var(--card)}
+.drawer-cta{justify-content:center;margin-top:auto}
+body.menu-open{overflow:hidden}
+@media(max-width:760px){nav .links{display:none}.menu-btn{display:flex}nav .wrap{flex-wrap:nowrap}}
+@media(min-width:761px){.drawer,.scrim{display:none}}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+
+/* hero */
+.band.hero{padding-top:clamp(8px,1.5vw,20px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--sky);border:1px solid var(--line);padding:6px 14px;border-radius:99px;margin-bottom:24px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#4ee39a;box-shadow:0 0 0 4px rgba(78,227,154,.18)}
+.hero h1{font-size:clamp(44px,7.4vw,92px);letter-spacing:-.02em}
+.hero h1 b{font-weight:700;display:block}
+.tag{font-size:clamp(19px,2vw,23px);margin:22px 0 10px;max-width:30ch}
+.sub{color:var(--mute);max-width:52ch;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;text-decoration:none;font-weight:500;border:1px solid var(--line)}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.graph{position:relative;aspect-ratio:1/1.02;background:radial-gradient(circle at 60% 35%,var(--card),var(--bg2) 70%);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.graph svg{position:absolute;inset:0;width:100%;height:100%}
+.graph .cap{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--mute)}
+
+/* marquee */
+.strip{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
+.track{display:flex;gap:40px;width:max-content;animation:scroll 38s linear infinite;color:var(--sky);font-size:15px;white-space:nowrap}
+.track span::after{content:"•";margin-left:40px;color:var(--pink)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .media{display:block;position:relative;aspect-ratio:16/10;text-decoration:none;border-bottom:1px solid var(--line);background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--sky) 30%,var(--bg2)),var(--bg2) 62%),var(--bg2)}
+.card .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.card .media .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute);font-size:14px}
+.card .media .ph svg{width:72px;height:40px;display:block;margin:0 auto 8px}
+.card .media img+.ph{display:none}
+.card .media.contain{background:#fff}.card .media.contain img{object-fit:contain;object-position:center}
+.how{margin:0;padding:0 0 0 18px;font-size:15px;color:var(--ink)}
+.how li{margin-bottom:4px}
+.how li::marker{color:var(--pink)}
+.card:hover{border-color:var(--sky);transform:translateY(-3px)}
+.card .k{font-size:13px;color:var(--sky);display:flex;justify-content:space-between;gap:8px}
+.card h3{font-size:24px;font-weight:500;overflow-wrap:anywhere}
+.card p{margin:0;color:var(--mute)}
+.card .chips{margin-top:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
+.gos{display:flex;gap:0 16px;flex-wrap:wrap}
+a.go{font-weight:500;color:var(--pink);text-decoration:none;align-self:flex-start;padding:6px 0}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.skill{border-top:2px solid var(--sky);padding-top:16px}
+.skill h3{font-size:20px;font-weight:500;margin-bottom:12px}
+
+/* experience */
+.alt{background:var(--bg2)}
+.xp{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.xp li{position:relative;padding:0 0 34px 28px}
+.xp li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:3px solid var(--pink)}
+.xp .when{font-size:14px;color:var(--sky);white-space:nowrap}
+.xp h3{font-size:22px;font-weight:500;margin:4px 0}
+.xp .org{color:var(--mute)}
+.xp p{margin:6px 0 0;color:var(--mute);max-width:64ch}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.avatar{width:100%;aspect-ratio:1;border-radius:24px;background:linear-gradient(135deg,var(--sky),var(--pink));display:grid;place-items:center;font-size:72px;font-weight:700;color:#0a2540;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.about p{max-width:64ch}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(40px,7vw,84px)}
+.mail{display:inline-block;font-size:clamp(18px,3vw,28px);color:var(--pink);margin:18px 0 30px;overflow-wrap:anywhere}
+.contact .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+
+
+/* 3D */
+.graph.is3d{background:none;border:0;border-radius:0;overflow:visible;aspect-ratio:1/1;cursor:grab;touch-action:pan-y}
+.graph.is3d:active{cursor:grabbing}
+.graph.is3d::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--sky) 22%,transparent),transparent 65%);filter:blur(10px)}
+.graph.is3d svg{display:none}
+.graph canvas{position:absolute;inset:-6%;width:112%;height:112%;display:block}
+.graph.is3d .cap{display:none;left:50%;transform:translateX(-50%);bottom:-22px;white-space:nowrap}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,var(--bg));pointer-events:none;opacity:.6}
+.hero .wrap{position:relative;z-index:1}
+.card{transform-style:preserve-3d;will-change:transform;position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--sky) 22%,transparent),transparent 45%)}
+.card:hover::after{opacity:1}
+.card .media,.card h3{transform:translateZ(0)}
+.tilting .media{transform:translateZ(36px)}
+.tilting h3{transform:translateZ(24px)}
+.card .media,.card h3{transition:transform .3s}
+.rv{opacity:0;transform:perspective(1000px) rotateX(16deg) translateY(48px) scale(.97);transform-origin:50% 100%}
+.rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.avatar{transition:transform .4s}
+.avatar:hover{transform:perspective(600px) rotateY(-14deg) rotateX(8deg) scale(1.03)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.graph{aspect-ratio:16/11}.about{grid-template-columns:minmax(0,1fr)}.avatar{width:140px}}
+@media(max-width:600px){.links a{padding:10px 8px;font-size:14px}.links{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.pulse{display:none}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Home">
+    <span id="logoName">Aman Maheshwari</span>
+  </a>
+  <div class="links">
+    <a href="#builds">Builds</a><a href="#work">Software</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-top"><strong>Aman Maheshwari</strong><button class="close-btn" id="closeBtn" aria-label="Close menu">×</button></div>
+  <div class="drawer-links" id="drawerLinks"></div>
+  <a class="btn p drawer-cta" href="#contact">Get in touch</a>
+</aside>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Hi, I'm <b id="name">Aman Maheshwari</b></h1>
+    <p class="tag" id="tagline">I build things with code, from hardware to the web.</p>
+    <p class="sub" id="sub">Developer and maker. I like turning ideas into working projects and shipping them in public on GitHub.</p>
+    <div class="btns">
+      <a class="btn p" href="#builds">See my builds</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="graph" id="stage" aria-label="3D live EEG monitor feeding a neural network, with code being typed">
+    <svg viewBox="0 0 400 410" preserveAspectRatio="xMidYMid meet" id="gsvg"></svg>
+    <div class="cap mono" id="gcap">git log --graph @amanmahe</div>
+  </div>
+</div></header>
+
+<div class="strip" aria-label="Tech stack"><div class="track mono" id="track"></div></div>
+
+<section class="band" id="builds"><div class="wrap">
+  <h2>Builds you can make</h2>
+  <p class="lede">Brain-computer interface projects I designed, built and wrote up as step-by-step guides on Instructables, so anyone with an NPG Lite can recreate them.</p>
+  <div class="grid" id="buildGrid"></div>
+</div></section>
+
+<section class="band alt" id="work"><div class="wrap">
+  <h2>Software and tools</h2>
+  <p class="lede" id="workLede">The software side, for Upside Down Labs and Origin Interconnect: browser apps, Rust desktop tools and connectors that put biosignals on screen.</p>
+  <div class="grid" id="projects"></div>
+  <p class="note" id="sampleNote"></p>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills and tools</h2>
+  <p class="lede">What I reach for when I build.</p>
+  <div class="skills" id="skillGrid"></div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap">
+  <h2>Where I've worked</h2>
+  <p class="lede">Roles, internships and teams I've been part of.</p>
+  <ul class="xp" id="xp"></ul>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div class="avatar" id="avatar">A</div>
+  <div>
+    <h2>About me</h2>
+    <div id="aboutText"></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build something</h2>
+  <p class="lede" style="margin:0 auto">Got a project, an internship or just an idea? My inbox is open.</p>
+  <a class="mail mono" id="mail" href="#">you@example.com</a>
+  <div class="btns" id="socials"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> <span id="footName">Aman Maheshwari</span></span>
+  <span class="mono">built commit by commit</span>
+</div></footer>
+
+<script>
+{
+/* ================================================================
+   EDIT EVERYTHING ABOUT YOU HERE.
+   When the site is live on GitHub Pages, your name, bio, photo and
+   top repos are pulled from github.com/amanmahe automatically.
+   Anything you fill in below takes priority over GitHub.
+   ================================================================ */
+const DATA = {
+  github: "amanmahe",
+  name: "Aman Maheshwari",
+  tagline: "Full Stack Developer and Neurotech Software Engineer.",
+  intro: "I build the software that turns body signals (ECG, EMG, EOG and EEG) into something you can see, record and play with: web apps, Rust and Tauri desktop tools, and Arduino firmware.",
+  openToWork: false,
+  email: "",                      // e.g. "aman@gmail.com"
+  linkedin: "https://www.linkedin.com/in/aman-maheshwari-296105250",
+  instagram: "https://www.instagram.com/aman_maheshwari_02",
+  stack: ["Next.js","React","TypeScript","Rust","Tauri","Python","FastAPI","Django","ESP32","Arduino","STM32","FreeRTOS","TensorFlow","Edge Impulse","Real-time DSP","EEG / EMG / ECG / EOG","LSL","Docker"],
+  // Leave projects empty to show your top GitHub repos automatically.
+  projects: [
+    {title:"AQNL HCI Controller", img:"img/aqnl-neurostrike.jpg", kind:"Edge AI · EMG + motion", desc:"My entry for the Arduino Physical AI Challenge India 2026. Two NPG Armbands send muscle (EMG) and accelerometer data to an Arduino UNO Q, where an Edge Impulse model recognizes hand and motion gestures in real time and turns them into game controls. It ships with NEUROSTRIKE, a graveyard-defense shooter you play touch-free, and can drive any keyboard game, even on another laptop over Wi-Fi.", tags:["Arduino UNO Q","Edge Impulse","Python","EMG","IMU","BLE"], link:"https://github.com/Amanmahe/AQNL-HCI-Controller"},
+    {title:"NPG Lite ArmBand", img:"img/armband.jpg", fit:"contain", kind:"Gesture recognition", desc:"A complete software stack for a 3-channel NPG Lite armband with dry electrodes. It records your EMG, trains a gesture model and recognizes pinch, flexion and extension live, and you can combine several armbands for better accuracy.", tags:["Python","EMG","ML","Dry electrodes"], link:"https://github.com/Amanmahe/NPG-Lite-ArmBand-Software"},
+    {title:"Chords Web", img:"img/chords-web.jpg", kind:"Neurotech · Web", desc:"Turns an Arduino board into a bio-potential signal acquisition tool, so you can visualize and record ECG, EMG, EOG and EEG data right in the browser.", tags:["TypeScript","Next.js","Web Serial"], link:"https://github.com/amanmahe/Chords-Web", live:"https://chords.upsidedownlabs.tech/"},
+    {title:"Chords Python", img:"img/chords-python.jpg", kind:"Neurotech · Python", desc:"An open-source toolkit for boards running Chords firmware. Connect over Wi-Fi, Bluetooth or Serial, plot every channel live, log raw data to CSV, stream it over Lab Streaming Layer, and launch EEG, ECG, EMG and EOG apps like Tug of War and a keystroke emulator from one web interface. Published on PyPI as chordspy.", tags:["Python","LSL","BLE","Wi-Fi","PyPI"], link:"https://github.com/amanmahe/Chords-Python", extra:["PyPI","https://pypi.org/project/chordspy/"]},
+    {title:"Chords LSL Connector", img:"img/chords-lsl.jpg", kind:"Rust · Tauri", desc:"A Rust and Tauri desktop app that streams live signals from any board running Chords firmware into Lab Streaming Layer, over Bluetooth LE, Serial or Wi-Fi, so research tools like BrainVision LSL Viewer, OpenBCI GUI and LabRecorder can pick them up.", tags:["Rust","LSL"], link:"https://github.com/amanmahe/Chords-LSL-Connector"},
+    {title:"NPG Lite Flasher", img:"img/npg-flasher.jpg", kind:"Rust · Web", desc:"Flash firmware onto the Neuro PlayGround (NPG) Lite in a couple of clicks. It ships as a Rust/Tauri desktop app and a browser version: pick Bluetooth LE, Serial or Wi-Fi firmware from GitHub, or upload your own ESP32 binary.", tags:["Rust","Tauri","TypeScript","esptool-js","Web Serial"], link:"https://github.com/amanmahe/NPG-Lite-Flasher", extra:["Web version","https://github.com/amanmahe/NPG-Lite-Flasher-Web"], live:"https://amanmahe.github.io/NPG-Lite-Flasher-Web/"},
+    {title:"Mind to Words (M2W)", img:"img/m2w.jpg", kind:"BCI + HCI", desc:"An assistive app that helps ALS patients express emotions using brain and eye signals.", tags:["TypeScript","EEG","EOG"], link:"https://github.com/amanmahe/M2W"},
+    {title:"Grid Game", kind:"BCI game", desc:"A 2D brain-computer interface game you play with your biosignals.", tags:["TypeScript","BCI"], link:"https://github.com/amanmahe/grid-game", live:"https://amanmahe.github.io/grid-game/"},
+    {title:"OSEM LSL Connector", img:"img/osem-lsl.jpg", kind:"Origin Interconnect", desc:"A Rust-based Lab Streaming Layer connector for devices running OSEM firmware from Origin Interconnect. It streams at 2000 samples per second by default and is built as a Tauri desktop app.", tags:["Rust","Tauri","LSL","2000 sps"], link:"https://github.com/amanmahe/OSEM-LSL-Connector"},
+    {title:"OSEM Visualizer", kind:"Origin Interconnect", desc:"Rust-based data visualization software for OSEM devices from Origin Interconnect Pvt. Ltd., built with Tauri and Next.js to plot device signals live on the desktop.", tags:["Rust","Tauri","Next.js","Visualization"], link:"https://github.com/amanmahe/OSEM-VISUALIZER"},
+  ],
+  // Hands-on builds published as step-by-step guides on Instructables.
+  builds: [
+    {title:"EEG Controlled Drone", gif:"gifs/drone.gif", cover:"https://content.instructables.com/FNY/GHDF/MQR4Z8RD/FNYGHDFMQR4Z8RD.jpg?auto=webp&fit=bounds&width=900", kind:"EEG · EMG · EOG", desc:"Fly a DJI Tello drone using nothing but your brain, muscles and eyes. NPG Lite picks up brainwaves, muscle movements and eye blinks, processes them in real time, and turns them into flight commands sent straight to the drone over Wi-Fi.",
+      how:["EEG from the forehead, EMG from both arms, EOG for blinks","Signals are processed in real time into flight commands","Commands go to the drone over Wi-Fi, so there's no remote"],
+      tags:["NPG Lite","DJI Tello","Wi-Fi","Real-time DSP"], guide:"https://www.instructables.com/EEG-Controlled-Drone", extra:["Hackster","https://www.hackster.io/upsidedownlabs/brain-controlled-drone-using-eeg-emg-42175d"]},
+    {title:"Brain-Controlled Car", gif:"gifs/car.gif", cover:"https://content.instructables.com/FIB/Z7DO/MN54T3FP/FIBZ7DOMN54T3FP.jpg?auto=webp&fit=bounds&width=900", kind:"EEG + EMG robotics", desc:"Drive a robotic car with your mind and muscles. NPG Lite streams EEG and EMG over Bluetooth Low Energy to a XIAO ESP32-C6 on the car, which drives the motors. Built with Deepak Khatri.",
+      how:["Flex your right or left arm to turn that way","Flex both arms together to reverse","Relax and the car stops"],
+      tags:["NPG Lite","ESP32-C6","BLE","Motor driver","Arduino"], guide:"https://www.instructables.com/Brain-Controlled-Car-EEG-EMG-Robotic-Control", extra:["Hackaday","https://hackaday.io/project/204492-brain-controlled-car-eeg-emg-robotic-control"]},
+    {title:"No Joystick, Just Muscles", gif:"gifs/protobot.gif", cover:"https://content.instructables.com/FYO/8KBK/MTXD9RUU/FYO8KBKMTXD9RUU.jpg?auto=webp&fit=bounds&width=900", kind:"EMG gesture control", desc:"A wireless gesture controller that drives a microbots.io ProtoBot robot car with your forearm muscles. A 3-channel EMG armband reads muscle activity and recognizes hand gestures, so your arm becomes the joystick.",
+      how:["A 3-channel EMG armband on the forearm","Recognizes three gestures: fist, flex and pinch","Each gesture maps to a driving move: forward, turn, back or stop"],
+      tags:["EMG armband","Gesture recognition","ProtoBot","Wireless"], guide:"https://www.instructables.com/No-Joystick-Just-Muscles"},
+    {title:"Lit Firecrackers With Focus", gif:"gifs/firecracker.gif", cover:"https://content.instructables.com/FWP/HEYY/MVRCB2V4/FWPHEYYMVRCB2V4.jpg?auto=webp&fit=bounds&width=900", kind:"EEG · Diwali build", desc:"A Diwali build where your concentration lights the patakha. A headset reads your EEG and turns it into a live focus score, and once you cross the threshold a cracker lights up. The guide shows two ways to build it.",
+      how:["EEG from an NPG Lite headset","Brain activity becomes a live focus score","Cross the threshold and the cracker fires"],
+      tags:["NPG Lite","EEG","Focus detection","Neurofeedback"], guide:"https://www.instructables.com/Blast-With-Focus"},
+    {title:"Muscle Melody", gif:"gifs/muscle-melody.gif", cover:"https://content.instructables.com/FC3/I8JW/MNDMKUIQ/FC3I8JWMNDMKUIQ.jpg?auto=webp&fit=bounds&width=900", kind:"EMG · Music", desc:"A hands-free musical instrument. Muscle contractions from three different muscles trigger virtual instruments in real time through a web app I built, with a notch filter, EMG filters and per-channel thresholds you can tune to your strength.",
+      how:["Three EMG channels, one instrument each","Connects to the browser wirelessly over Bluetooth","Filters and thresholds are set in the app"],
+      tags:["EMG","Web Bluetooth","JavaScript","Audio"], guide:"https://www.instructables.com/Muscle-Melody-Play-Music-With-Your-Muscle-Movement", extra:["Code","https://github.com/amanmahe/Muscle_game"], live:"https://amanmahe.github.io/Muscle_game/"}
+  ],
+  skills: [
+    {name:"Web development", items:["Next.js","React","Tailwind CSS","TypeScript","JavaScript","HTML / CSS","WebSockets","REST APIs","Responsive design","Performance optimization"]},
+    {name:"Neurotech / BCI", items:["EEG acquisition","EMG processing","ECG / heart rate","EOG detection","Brain-computer interfaces","ADS1299"]},
+    {name:"Embedded and firmware", items:["ESP32","Arduino","STM32","Raspberry Pi","FreeRTOS","SPI / I2C / UART","Sensor integration"]},
+    {name:"Signal processing", items:["FFT / spectral analysis","IIR and FIR filters","Notch / bandpass","Envelope detection","Artifact rejection","Real-time DSP"]},
+    {name:"AI / ML and data", items:["TensorFlow","Scikit-learn","Edge Impulse","OpenCV","Pandas / NumPy","Feature extraction","Real-time classification"]},
+    {name:"Backend and tools", items:["Python","C / C++","Java","SQL","FastAPI","Flask","Django","Rust","Tauri","Docker","Git and CI/CD","Linux"]}
+  ],
+  experience: [
+    {role:"Neurotech Software Engineer", org:"Upside Down Labs", period:"Now", desc:"Working on Chords, NPG Lite and the tools around them: browser signal acquisition, LSL connectors, firmware flashers and BCI demos."},
+    {role:"Software Engineer", org:"Origin Interconnect", period:"Now", desc:"Building the desktop software for Origin Interconnect's OSEM devices: a Rust/Tauri visualizer that plots signals live and an LSL connector that streams them at 2000 samples per second."}
+  ],
+  about: [
+    "I'm a full stack developer from Delhi who ended up in neurotech. Most of my work sits where the body meets the browser: reading brain, muscle, eye and heart signals off hardware and building the software that makes them useful.",
+    "At Upside Down Labs I work on Chords and NPG Lite: browser apps that record and visualize biosignals, Rust connectors that stream them into research tools, and flashers that get firmware onto boards in one click.",
+    "My favorite projects feel a little like science fiction: a drone you fly with your brain, a car you steer by flexing, music you play with your muscles, a firecracker you light by focusing. I write most of them up as step-by-step guides so anyone can build their own."
+  ]
+};
+
+const SAMPLE_PROJECTS = [
+  {title:"Your first project", kind:"Project", desc:"A sentence or two about what it does and why you built it.", tags:["Python"], link:"https://github.com/amanmahe"},
+  {title:"Something with hardware", kind:"Hardware", desc:"Sensors, boards, firmware: what it reads and what it controls.", tags:["Arduino","C++"], link:"https://github.com/amanmahe"},
+  {title:"A web app", kind:"Web", desc:"What the user can do with it and the stack behind it.", tags:["JavaScript","React"], link:"https://github.com/amanmahe"}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u||"") ? u : "#";
+
+// one card design for builds and software
+const WAVE = `<svg viewBox="0 0 72 40" aria-hidden="true"><path d="M2 20h16l5-12 7 24 6-18 4 6h30" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function cardHTML(p, i, isBuild){
+  const main = isBuild ? p.guide : (p.live || p.link);
+  const src = p.img || p.gif || "";
+  const fb = p.cover || "";
+  const links = [
+    isBuild ? ["Instructable", p.guide] : [p.linkLabel || "Code", p.link],
+    p.extra, p.live ? ["Live demo", p.live] : null
+  ].filter(l => l && l[1]);
+  return `
+    <article class="card">
+      <a class="media${p.fit==="contain"?" contain":""}" href="${esc(safeUrl(main))}" target="_blank" rel="noopener" aria-label="${esc(p.title)}">
+        ${src || fb ? `<img alt="${esc(p.title)}" loading="lazy" data-src="${esc(src)}" data-fallback="${esc(fb)}">` : ""}
+        <span class="ph"><span>${WAVE}${esc(isBuild ? "Watch it on Instructables" : p.kind || "Project")}</span></span>
+      </a>
+      <div class="body">
+        <div class="k mono"><span>${esc(p.kind||"Project")}</span><span>${p.stars ? "★ "+esc(p.stars) : String(i+1).padStart(2,"0")}</span></div>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.desc)}</p>
+        ${p.how ? `<ol class="how">${p.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ol>` : ""}
+        <div class="chips">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+        <div class="gos">${links.map(l=>`<a class="go" href="${esc(safeUrl(l[1]))}" target="_blank" rel="noopener">${esc(l[0])} →</a>`).join("")}</div>
+      </div>
+    </article>`;
+}
+
+function render(gh){
+  const name = DATA.name || gh.user?.name || "Aman";
+  const first = name.split(" ")[0];
+  $("name").textContent = name;
+  $("logoName").textContent = name;
+  $("footName").textContent = name;
+  $("avatar").textContent = first[0].toUpperCase();
+  document.title = name + " | Portfolio";
+  if (DATA.tagline || gh.user?.bio) $("tagline").textContent = DATA.tagline || gh.user.bio;
+  if (DATA.intro) $("sub").textContent = DATA.intro;
+  $("yr").textContent = new Date().getFullYear();
+
+  if (gh.user?.avatar_url){
+    const img = new Image(); img.alt = name; img.src = gh.user.avatar_url;
+    img.onload = () => { $("avatar").textContent = ""; $("avatar").appendChild(img); };
+  }
+
+  // stack strip
+  const stack = [...new Set([...DATA.stack, ...(gh.langs||[])])];
+  const row = stack.map(s => `<span>${esc(s)}</span>`).join("");
+  $("track").innerHTML = row + row;
+
+  // projects
+  let projects = DATA.projects.length ? DATA.projects : (gh.projects?.length ? gh.projects : SAMPLE_PROJECTS);
+  const isSample = projects === SAMPLE_PROJECTS;
+  $("sampleNote").textContent = isSample ? "Sample cards. Once the site is on GitHub Pages your real repos appear here, or add your own in the DATA block." : "";
+  $("projects").innerHTML = projects.map((p,i) => cardHTML(p,i,false)).join("");
+
+  // builds as cards
+  $("buildGrid").innerHTML = (DATA.builds||[]).map((b,i) => cardHTML(b,i,true)).join("");
+
+  // demo media: your own GIF in /gifs first, then the Instructables cover, then a placeholder
+  document.querySelectorAll(".card .media img").forEach(img => {
+    const tries = [img.dataset.src, img.dataset.fallback].filter(Boolean);
+    const next = () => { const u = tries.shift(); if (u) img.src = u; else img.remove(); };
+    if (!tries.length) { img.remove(); return; }
+    img.onerror = next; next();
+  });
+
+  // skills
+  $("skillGrid").innerHTML = DATA.skills.map(g => `
+    <div class="skill"><h3>${esc(g.name)}</h3><div class="chips">${g.items.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>`).join("");
+
+  // experience
+  const xp = DATA.experience.length ? DATA.experience
+    : [{role:"Building in public", org:"GitHub · @"+DATA.github, period:"Now", desc:"Shipping personal projects and learning something new with each one. Add your roles and internships in the DATA block."}];
+  $("xp").innerHTML = xp.map(e => `
+    <li><span class="when mono">${esc(e.period)}</span><h3>${esc(e.role)}</h3><div class="org">${esc(e.org)}</div>${e.desc?`<p>${esc(e.desc)}</p>`:""}</li>`).join("");
+
+  // about
+  $("aboutText").innerHTML = DATA.about.map(p => `<p>${esc(p)}</p>`).join("");
+
+  // contact
+  const email = DATA.email || gh.user?.email || "";
+  if (email){ $("mail").textContent = email; $("mail").href = "mailto:" + email; }
+  else { $("mail").textContent = "github.com/" + DATA.github; $("mail").href = "https://github.com/" + DATA.github; }
+  const socials = [
+    ["GitHub", "https://github.com/" + DATA.github],
+    ["LinkedIn", DATA.linkedin],
+    ["Instagram", DATA.instagram],
+    ["Website", gh.user?.blog ? (/^https?:/.test(gh.user.blog) ? gh.user.blog : "https://" + gh.user.blog) : ""]
+  ].filter(s => s[1]);
+  $("socials").innerHTML = socials.map((s,i) => `<a class="btn${i?"":" p"}" href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join("");
+
+  drawGraph([...(DATA.builds||[]), ...projects].slice(0,8).map(p => p.title));
+}
+
+// hero picture: a git branch graph, one commit per project
+function drawGraph(labels){
+  const s = $("gsvg");
+  const X = [90, 200, 310], top = 50, step = 58;
+  const n = Math.max(labels.length, 5);
+  const ys = Array.from({length:n}, (_,i) => top + i*step);
+  const lane = i => [0,1,0,2,1,0][i % 6];
+  let paths = `<path d="M${X[0]} 20V${ys[n-1]+40}" stroke="var(--sky)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  // branches out and merges back
+  for (let i=0;i<n;i++){
+    const l = lane(i);
+    if (l){
+      const y0 = ys[i]-step+10, y1 = ys[i], y2 = Math.min(ys[i]+step, ys[n-1]+30);
+      const c = l===1 ? "var(--pink)" : "#4ee39a";
+      paths += `<path d="M${X[0]} ${y0} C${X[0]} ${y0+24} ${X[l]} ${y1-30} ${X[l]} ${y1} C${X[l]} ${y1+30} ${X[0]} ${y2-24} ${X[0]} ${y2}" stroke="${c}" stroke-width="3" fill="none" opacity=".85"/>`;
+    }
+  }
+  let nodes = "";
+  ys.forEach((y,i) => {
+    const l = lane(i), c = l===0 ? "var(--sky)" : l===1 ? "var(--pink)" : "#4ee39a";
+    nodes += `<circle cx="${X[l]}" cy="${y}" r="11" fill="var(--bg)" stroke="${c}" stroke-width="4"/>`;
+  });
+  const dot = `<circle class="pulse" r="6" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" path="M${X[0]} 20V${ys[n-1]+40}"/></circle>`;
+  s.setAttribute("viewBox", `0 0 400 ${ys[n-1]+70}`);
+  s.innerHTML = paths + nodes + dot;
+  if (!$("stage").classList.contains("is3d")) $("gcap").textContent = "git log --graph @amanmahe";
+}
+
+render({});
+
+// Pull real data from GitHub (works when hosted; quietly skipped where blocked)
+(async () => {
+  try {
+    const u = DATA.github;
+    const [user, repos] = await Promise.all([
+      fetch(`https://api.github.com/users/${u}`).then(r => r.ok ? r.json() : null),
+      fetch(`https://api.github.com/users/${u}/repos?per_page=100&sort=pushed`).then(r => r.ok ? r.json() : [])
+    ]);
+    if (!user) return;
+    const own = (Array.isArray(repos) ? repos : []).filter(r => !r.fork && r.name.toLowerCase() !== u.toLowerCase() && !r.name.endsWith(".github.io"));
+    own.sort((a,b) => (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at)));
+    const projects = own.slice(0,6).map(r => ({
+      title: r.name.replace(/[-_]/g," "),
+      kind: r.language || "Repo",
+      desc: r.description || "Code and notes on GitHub.",
+      tags: [r.language, ...(r.topics||[]).slice(0,4)].filter(Boolean),
+      link: r.html_url,
+      stars: r.stargazers_count || ""
+    }));
+    const langs = [...new Set(own.map(r => r.language).filter(Boolean))];
+    render({user, projects, langs});
+  } catch (e) { /* offline or blocked: keep what's shown */ }
+})();
+}
+</script>
+<script>
+{
+  // mobile sidebar menu
+  const btn = document.getElementById("menuBtn"), drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+  document.getElementById("drawerLinks").innerHTML = document.querySelector("nav .links").innerHTML;
+  const setOpen = open => {
+    drawer.classList.toggle("open", open); drawer.setAttribute("aria-hidden", String(!open));
+    btn.setAttribute("aria-expanded", String(open)); document.body.classList.toggle("menu-open", open);
+    if (open) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add("show")); drawer.querySelector("a").focus({preventScroll:true}); }
+    else { scrim.classList.remove("show"); setTimeout(() => { if (!drawer.classList.contains("open")) scrim.hidden = true; }, 300); }
+  };
+  btn.addEventListener("click", () => setOpen(true));
+  document.getElementById("closeBtn").addEventListener("click", () => { setOpen(false); btn.focus(); });
+  scrim.addEventListener("click", () => setOpen(false));
+  drawer.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) { setOpen(false); btn.focus(); } });
+  matchMedia("(min-width: 761px)").addEventListener("change", e => { if (e.matches) setOpen(false); });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ---------- 3D live EEG + code scene (falls back to the SVG graph if WebGL is missing) ---------- */
+const stage = document.getElementById("stage");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ok = false;
+try { ok = !!window.THREE && !!document.createElement("canvas").getContext("webgl"); } catch(e) {}
+if (ok) {
+  const T = THREE;
+  const renderer = new T.WebGLRenderer({antialias:true, alpha:true, powerPreference:"high-performance"});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.prepend(renderer.domElement);
+  stage.classList.add("is3d");
+  document.getElementById("gcap").textContent = "";
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(36, 1, .1, 100);
+  camera.position.set(0, 0, 7.1);
+  const root = new T.Group(); scene.add(root);
+  const mobile = innerWidth < 700;
+
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const col = { sky: new T.Color(css("--sky") || "#8fd3ff"), pink: new T.Color(css("--pink") || "#ff5c8a") };
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // text on a canvas, used for labels and floating snippets
+  const textTex = (txt, color, size = 44, font = "JetBrains Mono") => {
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    g.font = `500 ${size}px "${font}", monospace`; const w = Math.ceil(g.measureText(txt).width) + 16;
+    c.width = w; c.height = size + 20; g.font = `500 ${size}px "${font}", monospace`; g.fillStyle = color; g.textBaseline = "middle"; g.fillText(txt, 8, c.height/2);
+    const t = new T.CanvasTexture(c); t.minFilter = T.LinearFilter; return [t, w / c.height];
+  };
+  const label = (txt, color, h) => { const [t, r] = textTex(txt, color); const m = new T.Sprite(new T.SpriteMaterial({map:t, transparent:true, depthWrite:false})); m.scale.set(h*r, h, 1); return m; };
+
+  /* --- the monitor: tilted panel with a scope grid and 8 EEG traces --- */
+  const scope = new T.Group(); root.add(scope);
+  scope.position.set(-.1, .78, -.2); scope.rotation.set(-.12, -.3, 0); scope.scale.setScalar(.86);
+  const SW = 3.4, SH = 2.1;
+  const panel = new T.Mesh(new T.PlaneGeometry(SW + .3, SH + .3), new T.MeshBasicMaterial({color: new T.Color(css("--bg2") || "#0d2d4d"), transparent:true, opacity:.82}));
+  panel.position.z = -.02; scope.add(panel);
+  const gl = [];
+  for (let i = 0; i <= 12; i++) { const x = -SW/2 + i*SW/12; gl.push(x,-SH/2,0, x,SH/2,0); }
+  for (let j = 0; j <= 8; j++) { const y = -SH/2 + j*SH/8; gl.push(-SW/2,y,0, SW/2,y,0); }
+  const gridG = new T.BufferGeometry(); gridG.setAttribute("position", new T.Float32BufferAttribute(gl, 3));
+  const gridM = new T.LineBasicMaterial({color: col.sky, transparent:true, opacity:.12}); scope.add(new T.LineSegments(gridG, gridM));
+  const frameG = new T.EdgesGeometry(new T.PlaneGeometry(SW + .3, SH + .3));
+  const frameM = new T.LineBasicMaterial({color: col.sky, transparent:true, opacity:.45}); scope.add(new T.LineSegments(frameG, frameM));
+
+  const names = ["Fp1","Fp2","C3","C4","P3","P4","O1","O2"];
+  const CH = names.length, M = mobile ? 220 : 340;
+  const chans = names.map((n, i) => {
+    const y = SH/2 - .22 - i * (SH - .4) / (CH - 1);
+    const pos = new Float32Array(M*3);
+    for (let k = 0; k < M; k++) { pos[k*3] = -SW/2 + .35 + k * (SW - .5) / (M - 1); pos[k*3+1] = y; pos[k*3+2] = .01 + i*.004; }
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(pos, 3));
+    const c = col.sky.clone().lerp(col.pink, i / (CH - 1));
+    const line = new T.Line(g, new T.LineBasicMaterial({color:c, transparent:true, opacity:.95})); scope.add(line);
+    const glow = new T.Line(g, new T.LineBasicMaterial({color:c, transparent:true, opacity:.25, blending:T.AdditiveBlending})); glow.position.z = -.008; glow.scale.y = 1.004; scope.add(glow);
+    const l = label(n, "#" + c.getHexString(), .12); l.position.set(-SW/2 + .16, y, .02); scope.add(l);
+    return { y, pos, g, line, phase: rnd()*6.28, alpha: .5 + rnd()*.6, beta: .15 + rnd()*.2, walk: 0, blink: 0, buf: new Float32Array(M) };
+  });
+  // header readouts on the monitor
+  const head = label("NPG Lite · 500 sps · 1–40 Hz", "#" + col.sky.getHexString(), .1); head.position.set(-SW/2 + .95, SH/2 + .06, .02); scope.add(head);
+  const rec = label("● REC", "#" + col.pink.getHexString(), .1); rec.position.set(SW/2 - .2, SH/2 + .06, .02); scope.add(rec);
+
+  // scanning cursor
+  const cur = new T.Mesh(new T.PlaneGeometry(.012, SH), new T.MeshBasicMaterial({color: col.pink, transparent:true, opacity:.7, blending:T.AdditiveBlending}));
+  cur.position.z = .03; scope.add(cur);
+
+  /* --- code editor that types itself --- */
+  const code = [
+    ["k","import ","t","tensorflow ","k","as ","t","tf"],
+    ["k","from ","t","dsp ","k","import ","t","bandpass, band_powers"],
+    [],
+    ["c","# stream EEG from the NPG Lite over BLE"],
+    ["t","board ","p","= ","f","connect","t","(","s","\"NPG-Lite\"","t",", rate=","n","500","t",")"],
+    ["t","model ","p","= ","t","tf.keras.","f","load_model","t","(","s","\"focus.keras\"","t",")"],
+    [],
+    ["k","for ","t","chunk ","k","in ","t","board.","f","stream","t","():"],
+    ["t","    eeg ","p","= ","f","bandpass","t","(chunk, ","n","1","t",", ","n","40","t",")"],
+    ["t","    x ","p","= ","f","band_powers","t","(eeg)  ","c","# α β θ δ"]
+    ,["t","    state ","p","= ","t","model.","f","predict","t","(x).","f","argmax","t","()"],
+    ["k","    if ","t","state ","p","== ","t","FOCUS: drone.","f","take_off","t","()"],
+  ];
+  const palette = () => ({k: css("--pink") || "#ff5c8a", f: css("--sky") || "#8fd3ff", s: "#9be7b4", n: "#ffcf7a", c: "#6f8fae", p: css("--pink") || "#ff5c8a", t: "#e6eef7"});
+  const EC = document.createElement("canvas"); EC.width = 1100; EC.height = 760;
+  const eg = EC.getContext("2d"), etex = new T.CanvasTexture(EC); etex.minFilter = T.LinearFilter; etex.anisotropy = 4;
+  const total = code.reduce((n, l) => n + l.filter((_, i) => i % 2).join("").length + 1, 0);
+  let typed = reduce ? total : 0;
+  const drawEditor = () => {
+    const P = palette();
+    eg.clearRect(0,0,EC.width,EC.height);
+    eg.fillStyle = "rgba(7,24,44,.93)"; eg.beginPath(); eg.roundRect ? eg.roundRect(0,0,EC.width,EC.height,28) : eg.rect(0,0,EC.width,EC.height); eg.fill();
+    eg.strokeStyle = "rgba(143,211,255,.35)"; eg.lineWidth = 3; eg.stroke();
+    eg.fillStyle = "rgba(255,255,255,.05)"; eg.fillRect(0, 0, EC.width, 64);
+    ["#ff5f57","#febc2e","#28c840"].forEach((c,i) => { eg.fillStyle = c; eg.beginPath(); eg.arc(36 + i*30, 32, 9, 0, 7); eg.fill(); });
+    eg.font = '500 26px "JetBrains Mono", monospace'; eg.fillStyle = "#9db7d1"; eg.fillText("focus_drone.py", 150, 41);
+    eg.font = '500 27px "JetBrains Mono", monospace';
+    let left = typed, y = 112, cx = 0, cy = 0;
+    code.forEach((ln, li) => {
+      eg.fillStyle = "#3f6488"; eg.fillText(String(li+1).padStart(2," "), 22, y);
+      let x = 84;
+      for (let i = 0; i < ln.length && left > 0; i += 2) {
+        const txt = ln[i+1], part = txt.slice(0, left); left -= part.length;
+        eg.fillStyle = P[ln[i]] || P.t; eg.fillText(part, x, y); x += eg.measureText(part).width;
+      }
+      if (left > 0) left -= 1; else if (!cy) { cx = x; cy = y; }
+      if (left >= 0 && !cy) { cx = x; cy = y; }
+      y += 49;
+    });
+    if (Math.floor(performance.now()/500) % 2 === 0) { eg.fillStyle = P.k; eg.fillRect(cx + 2, cy - 24, 14, 30); }
+    etex.needsUpdate = true;
+  };
+  const editor = new T.Mesh(new T.PlaneGeometry(1.75, 1.75 * EC.height / EC.width), new T.MeshBasicMaterial({map:etex, transparent:true, depthWrite:false}));
+  editor.position.set(1.0, -1.08, .9); editor.rotation.set(-.05, -.38, 0);
+  root.add(editor);
+  const edFrame = new T.LineSegments(new T.EdgesGeometry(editor.geometry), new T.LineBasicMaterial({color:col.pink, transparent:true, opacity:.0}));
+  editor.add(edFrame);
+
+
+  /* --- neural network: 8 EEG channels in, focus / relax / blink out --- */
+  const net = new T.Group(); root.add(net);
+  net.position.set(-1.85, -1.18, .55); net.rotation.set(-.05, .3, 0);
+  const layers = [8, 6, 6, 3], LX = .4, nodes = [];
+  layers.forEach((n, li) => { const gap = li === 0 ? .15 : li === 3 ? .3 : .19; for (let k = 0; k < n; k++) nodes.push({li, k, p: new T.Vector3(li*LX, (k - (n-1)/2) * gap, 0), act: 0}); });
+  const byLayer = l => nodes.filter(n => n.li === l);
+  const links = [];
+  for (let l = 0; l < layers.length - 1; l++) for (const a of byLayer(l)) for (const b of byLayer(l+1)) links.push([a, b]);
+  const lp = new Float32Array(links.length * 6), lc = new Float32Array(links.length * 6);
+  links.forEach(([a,b], i) => lp.set([a.p.x,a.p.y,a.p.z,b.p.x,b.p.y,b.p.z], i*6));
+  const linkG = new T.BufferGeometry(); linkG.setAttribute("position", new T.BufferAttribute(lp,3)); linkG.setAttribute("color", new T.BufferAttribute(lc,3));
+  const linkM = new T.LineBasicMaterial({vertexColors:true, transparent:true, opacity:.5, blending:T.AdditiveBlending, depthWrite:false});
+  net.add(new T.LineSegments(linkG, linkM));
+  const dotTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
+    const r = g.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,"#fff"); r.addColorStop(.4,"rgba(255,255,255,.7)"); r.addColorStop(1,"rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0,0,64,64); return new T.CanvasTexture(c); })();
+  nodes.forEach(n => {
+    const ring = new T.Mesh(new T.RingGeometry(.035, .045, 24), new T.MeshBasicMaterial({color: col.sky, transparent:true, opacity:.8}));
+    ring.position.copy(n.p); net.add(ring);
+    const glow = new T.Sprite(new T.SpriteMaterial({map: dotTex, color: n.li === 3 ? col.pink : col.sky, transparent:true, depthWrite:false, blending:T.AdditiveBlending}));
+    glow.position.copy(n.p); glow.scale.setScalar(.09); net.add(glow); n.glow = glow; n.ring = ring;
+  });
+  // inputs are colour-matched to the EEG channels
+  byLayer(0).forEach((n, i) => { const c = col.sky.clone().lerp(col.pink, i/(CH-1)); n.glow.material.color = c; n.ring.material.color = c; });
+  const nlabel = label("EEG → model", "#9db7d1", .09); nlabel.position.set(LX*1.5, .7, 0); net.add(nlabel);
+  // output readout
+  const OC = document.createElement("canvas"); OC.width = 360; OC.height = 210; const og = OC.getContext("2d");
+  const otex = new T.CanvasTexture(OC); otex.minFilter = T.LinearFilter;
+  const out = new T.Mesh(new T.PlaneGeometry(.8, .8 * OC.height / OC.width), new T.MeshBasicMaterial({map: otex, transparent:true, depthWrite:false}));
+  out.position.set(LX*3 + .5, 0, 0); net.add(out);
+  const classes = ["focus","relax","blink"]; let probs = [.6,.3,.1];
+  const drawOut = () => {
+    og.clearRect(0,0,OC.width,OC.height);
+    const best = probs.indexOf(Math.max(...probs));
+    probs.forEach((p, i) => {
+      const y = 22 + i*66;
+      og.font = '500 30px "JetBrains Mono", monospace'; og.fillStyle = i === best ? (css("--pink") || "#ff5c8a") : "#9db7d1";
+      og.fillText(classes[i], 4, y + 22); og.fillText(Math.round(p*100) + "%", 270, y + 22);
+      og.fillStyle = "rgba(143,211,255,.15)"; og.fillRect(4, y + 34, 340, 8);
+      og.fillStyle = i === best ? (css("--pink") || "#ff5c8a") : (css("--sky") || "#8fd3ff"); og.fillRect(4, y + 34, 340*p, 8);
+    });
+    otex.needsUpdate = true;
+  };
+  // forward-pass pulses
+  const NP = mobile ? 14 : 26, pp = new Float32Array(NP*3);
+  const pulsesNN = Array.from({length: NP}, () => ({ link: links[Math.floor(rnd()*links.length)], t: rnd(), v: .9 + rnd()*.8 }));
+  const ppG = new T.BufferGeometry(); ppG.setAttribute("position", new T.BufferAttribute(pp,3));
+  const ppM = new T.PointsMaterial({size:.06, map: dotTex, color: col.pink, transparent:true, depthWrite:false, blending:T.AdditiveBlending});
+  net.add(new T.Points(ppG, ppM));
+  let target = [.6,.3,.1], lastPick = 0;
+  const stepNN = (dt, time) => {
+    // inputs follow the live EEG amplitude
+    byLayer(0).forEach((n, i) => { const c = chans[i]; let m = 0; for (let k = 0; k < 12; k++) m += Math.abs(c.buf[(head0 - 1 - k + M) % M]); n.act = Math.min(1, m / 12 * 9); });
+    for (let l = 1; l < layers.length; l++) byLayer(l).forEach((n, k) => { n.act += ((.5 + .5*Math.sin(time*(1.3 + k*.4) + l*2 + k)) - n.act) * .08; });
+    // prediction: blink when a frontal blink is happening, otherwise drift between focus and relax
+    const blinking = chans[0].blink > 0 || chans[1].blink > 0;
+    if (blinking) target = [.08,.07,.85];
+    else if (time - lastPick > 2.2) { lastPick = time; const f = .45 + rnd()*.45; target = [f, (1-f)*.85, (1-f)*.15]; }
+    probs = probs.map((p, i) => p + (target[i] - p) * .08);
+    byLayer(3).forEach((n, i) => { n.act = probs[i]; });
+    nodes.forEach(n => { n.glow.scale.setScalar(.06 + n.act * .09); n.glow.material.opacity = .35 + n.act * .65; });
+    links.forEach(([a,b], i) => { const v = .08 + a.act * b.act * .6; const c = col.sky.clone().multiplyScalar(v); lc.set([c.r,c.g,c.b,c.r,c.g,c.b], i*6); });
+    linkG.attributes.color.needsUpdate = true;
+    pulsesNN.forEach((q, i) => { q.t += dt * q.v; if (q.t >= 1) { const nxt = links.filter(L => L[0] === q.link[1]); q.link = nxt.length ? nxt[Math.floor(rnd()*nxt.length)] : links[Math.floor(rnd()*links.length / 3)]; q.t = 0; }
+      const [a,b] = q.link; pp[i*3] = a.p.x + (b.p.x-a.p.x)*q.t; pp[i*3+1] = a.p.y + (b.p.y-a.p.y)*q.t; pp[i*3+2] = .01; });
+    ppG.attributes.position.needsUpdate = true;
+  };
+
+  /* --- floating snippets --- */
+  const words = ["fft()","softmax","μV","model.predict()","BLE","</>","CNN","EOG","{ }","LSL","α 10 Hz","ReLU"];
+  const floats = words.slice(0, mobile ? 7 : words.length).map((w, i) => {
+    const c = i % 3 === 0 ? col.pink : col.sky;
+    const s = label(w, "#" + c.getHexString(), .13 + rnd()*.07);
+    s.material.opacity = .25 + rnd()*.3;
+    const r = 1.7 + rnd()*.7, a = rnd()*6.28;
+    s.userData = { r, a, y: (rnd()-.5)*3.4, z: -2.1 + rnd()*.8, sp: (.05 + rnd()*.08) * (rnd() < .5 ? -1 : 1), bob: rnd()*6 };
+    root.add(s); return s;
+  });
+
+  const setColors = () => { col.sky.set(css("--sky")||"#8fd3ff"); col.pink.set(css("--pink")||"#ff5c8a");
+    panel.material.color.set(css("--bg2") || "#0d2d4d"); gridM.color = col.sky; frameM.color = col.sky; cur.material.color = col.pink;
+    chans.forEach((c,i) => { const cc = col.sky.clone().lerp(col.pink, i/(CH-1)); c.line.material.color = cc; }); ppM.color = col.pink; drawEditor(); drawOut(); };
+  const themeObs = new MutationObserver(setColors); themeObs.observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+
+  // size
+  const resize = () => { const r = renderer.domElement.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(r.height,1); camera.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+
+  // interaction: follow the pointer, drag to tilt
+  let tx = 0, ty = 0, dragX = 0, dragY = 0, drag = null;
+  addEventListener("pointermove", e => { tx = (e.clientY/innerHeight - .5) * .25; ty = (e.clientX/innerWidth - .5) * .45;
+    if (drag) { dragY += (e.clientX - drag[0]) * .006; dragX += (e.clientY - drag[1]) * .004; dragX = Math.max(-.6, Math.min(.6, dragX)); drag = [e.clientX, e.clientY]; } }, {passive:true});
+  stage.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; });
+  addEventListener("pointerup", () => { drag = null; });
+
+  let visible = true;
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(stage);
+
+  // realistic-looking EEG: alpha and beta rhythms, slow drift, noise, blinks on the frontal channels
+  let tSig = 0;
+  const sample = (c, i) => {
+    tSig += 0;
+    const t = tSig;
+    c.walk += (rnd() - .5) * .08; c.walk *= .97;
+    if (i < 2 && c.blink <= 0 && rnd() < .0025) c.blink = 1;
+    let blink = 0; if (c.blink > 0) { blink = Math.sin((1 - c.blink) * Math.PI) * 1.6; c.blink -= .035; }
+    const occ = i >= 6 ? 1.5 : 1;                 // stronger alpha at the back of the head
+    return (Math.sin(t*2*Math.PI*10 + c.phase) * .32 * c.alpha * occ * (.6 + .4*Math.sin(t*.7 + c.phase))
+          + Math.sin(t*2*Math.PI*21 + c.phase*2) * .1 * c.beta
+          + c.walk * .7 + (rnd() - .5) * .26 + blink) * .085;
+  };
+  // fill the screen once
+  for (let k = 0; k < M; k++) { tSig += 1/120; chans.forEach((c,i) => { c.buf[k] = sample(c,i); }); }
+
+  const clock = new T.Clock(); let acc = 0, typeAcc = 0, last = 0, head0 = 0;
+  const frame = () => {
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    const dt = Math.min(clock.getDelta(), .05), time = clock.elapsedTime;
+    // sweep: write new samples at a moving head, like a hospital monitor
+    if (!reduce) { acc += dt * 120; while (acc >= 1) { acc -= 1; tSig += 1/120; chans.forEach((c,i) => { c.buf[head0] = sample(c,i); }); head0 = (head0 + 1) % M; } }
+    chans.forEach(c => { for (let k = 0; k < M; k++) c.pos[k*3+1] = c.y + c.buf[k]; c.g.attributes.position.needsUpdate = true; });
+    cur.position.x = -SW/2 + .35 + head0 * (SW - .5) / (M - 1);
+    rec.material.opacity = .55 + .45 * Math.sin(time*4);
+    // typing
+    if (!reduce) { typeAcc += dt; if (typeAcc > .045) { typeAcc = 0; typed++; if (typed > total + 60) typed = 0; } }
+    if (!reduce) stepNN(dt, time); else if (!stepNN.done) { stepNN(0, 0); stepNN.done = 1; }
+    if (time - last > .05) { last = time; drawEditor(); drawOut(); }
+    floats.forEach(s => { const u = s.userData; u.a += u.sp * dt * (reduce ? 0 : 1); s.position.set(Math.cos(u.a)*u.r, u.y + Math.sin(time*.6 + u.bob)*.08, u.z + Math.sin(u.a)*.6); });
+    root.rotation.x += (tx + dragX - root.rotation.x) * .06;
+    root.rotation.y += (ty + dragY - root.rotation.y) * .06;
+    root.position.y = reduce ? 0 : Math.sin(time*.8) * .04;
+    renderer.render(scene, camera);
+  };
+  drawEditor(); drawOut(); frame();
+  if (document.fonts) document.fonts.ready.then(drawEditor);
+}
+
+/* ---------- 3D tilt on cards and scroll-in reveal ---------- */
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const tiltOn = el => {
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.transform = `perspective(900px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 12}deg) translateY(-4px)`;
+    el.style.setProperty("--mx", x*100 + "%"); el.style.setProperty("--my", y*100 + "%");
+    el.classList.add("tilting");
+  });
+  el.addEventListener("pointerleave", () => { el.style.transform = ""; el.classList.remove("tilting"); });
+};
+const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.classList.add("in"); reveal.unobserve(el); setTimeout(() => { el.classList.remove("rv","in"); el.style.transitionDelay = ""; }, 1300); } }), {rootMargin:"0px 0px -8% 0px"});
+const wire = () => {
+  document.querySelectorAll(".card:not([data-w]), .skill:not([data-w]), .xp li:not([data-w]), section h2:not([data-w])").forEach((el,i) => {
+    el.dataset.w = 1;
+    if (!reduce) { el.classList.add("rv"); el.style.transitionDelay = (i % 3) * 80 + "ms"; reveal.observe(el); }
+    if (fine && !reduce && el.classList.contains("card")) tiltOn(el);
+  });
+};
+wire();
+const rewire = new MutationObserver(wire); rewire.observe(document.body, {childList:true, subtree:true});
+}
+</script>
+</body>
+</html>
